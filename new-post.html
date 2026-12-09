@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("yobea-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>New blog post · YoBea</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .tool { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  .tool h1 { font-size: 2.2rem; margin-bottom: .5rem; }
+  .tool .hint { color: var(--muted); font-size: .92rem; font-weight: 400; }
+  .tool form { display: grid; gap: 1.1rem; margin-top: 1.5rem; }
+  .tool label { font-weight: 600; display: grid; gap: .35rem; }
+  .tool input, .tool textarea, .tool select { font: inherit; padding: .7rem .9rem; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
+  .tool textarea { min-height: 220px; resize: vertical; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 600px) { .row2 { grid-template-columns: 1fr; } }
+  pre#out { background: var(--ink); color: var(--bg); padding: 1.2rem; border-radius: 16px; overflow: auto; max-height: 360px; font-size: .85rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+  .steps2 { padding-left: 1.2rem; display: grid; gap: .4rem; }
+  .tool button { cursor: pointer; font: inherit; font-weight: 600; }
+  #done { color: var(--muted); font-size: .95rem; min-height: 1.4em; }
+</style>
+</head>
+<body>
+<div class="tool">
+  <p class="crumbs"><a href="blog.html">&larr; Back to the blog</a></p>
+  <h1>New blog post</h1>
+  <p>Fill this in, copy the result, and paste it into <code>posts.js</code>. This page isn’t linked anywhere on the site, so only you will use it.</p>
+
+  <form id="f" autocomplete="off">
+    <label>Title<input id="title" required placeholder="Yobea x Example Elementary"></label>
+    <div class="row2">
+      <label>Date<input id="date" type="date" required></label>
+      <label>Category
+        <select id="tag"><option>Chapters</option><option>Tutorials</option><option>Announcements</option><option>Partnerships</option><option>Events</option></select>
+      </label>
+    </div>
+    <label>Short summary <span class="hint">(shows on the blog list)</span><input id="excerpt" required placeholder="One sentence about the post."></label>
+    <label>Post text <span class="hint">Leave a blank line between paragraphs. Start a line with ## for a heading, or - for a bullet. Make a link like [Register](register.html).</span>
+      <textarea id="text" required></textarea>
+    </label>
+    <label>Video <span class="hint">(optional: paste a video.wordpress.com or YouTube link)</span><input id="video" placeholder="https://www.youtube.com/watch?v=..."></label>
+    <button class="btn" type="submit">Make post code</button>
+  </form>
+
+  <div id="result" hidden>
+    <h2 style="margin:2rem 0 .6rem">Your post code</h2>
+    <pre id="out"></pre>
+    <p class="cta"><button class="btn" id="copy" type="button">Copy code</button></p>
+    <p id="done" aria-live="polite"></p>
+    <h3>Then:</h3>
+    <ol class="steps2">
+      <li>Open <code>posts.js</code> in any text editor.</li>
+      <li>Find the line <code>window.POSTS = [</code>.</li>
+      <li>Paste right after it, so your post is first (newest first).</li>
+      <li>Save, and refresh <code>blog.html</code>.</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+(function () {
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var $ = function (id) { return document.getElementById(id); };
+  $('date').value = new Date().toISOString().slice(0, 10);
+
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function inline(s) {
+    s = esc(s);
+    s = s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    return s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+  }
+  function toHtml(text) {
+    return text.trim().split(/\n\s*\n/).map(function (block) {
+      var lines = block.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+      if (/^##\s/.test(lines[0])) return '<h2>' + inline(lines[0].replace(/^##\s+/, '')) + '</h2>' +
+        (lines.length > 1 ? '<p>' + inline(lines.slice(1).join(' ')) + '</p>' : '');
+      if (lines.every(function (l) { return /^[-*]\s/.test(l); }))
+        return '<ul>' + lines.map(function (l) { return '<li>' + inline(l.replace(/^[-*]\s+/, '')) + '</li>'; }).join('') + '</ul>';
+      return '<p>' + inline(lines.join(' ')) + '</p>';
+    }).join('\n');
+  }
+  function videoHtml(v) {
+    v = v.trim(); if (!v) return '';
+    var yt = v.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{6,})/);
+    if (yt) return '<div class="video"><iframe src="https://www.youtube.com/embed/' + yt[1] + '" title="Video" allowfullscreen loading="lazy"></iframe></div>';
+    var id = v.replace(/[?#].*$/, '').split('/').filter(Boolean).pop();
+    return '<div class="video"><iframe src="https://video.wordpress.com/embed/' + id + '?cover=1&amp;preloadContent=metadata&amp;useAverageColor=1&amp;hd=0" title="Video" allowfullscreen loading="lazy"></iframe></div>' +
+      '<p><a class="vlink" href="https://video.wordpress.com/v/' + id + '">Open the video in a new tab</a></p>';
+  }
+  function slugify(s) { return s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  function prettyDate(iso) { var p = iso.split('-'); return MONTHS[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0]; }
+
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var post = {
+      slug: slugify($('title').value),
+      title: $('title').value.trim(),
+      date: prettyDate($('date').value),
+      tag: $('tag').value,
+      excerpt: $('excerpt').value.trim(),
+      body: toHtml($('text').value) + videoHtml($('video').value)
+    };
+    $('out').textContent = JSON.stringify(post, null, 2).replace(/^/gm, '  ') + ',\n';
+    $('result').hidden = false;
+    $('done').textContent = '';
+    $('result').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  $('copy').addEventListener('click', function () {
+    var t = $('out').textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
+      function () { $('done').textContent = 'Copied! Now paste it into posts.js.'; },
+      function () { var r = document.createRange(); r.selectNodeContents($('out')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); $('done').textContent = 'Select-all done. Press Ctrl+C (or Cmd+C) to copy.'; }
+    );
+  });
+})();
+</script>
+</body>
+</html>

@@ -2,33 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("yobea-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>YoBea: Youth Beacon · Inspiring STEAM in youth</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="yobea.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header><div class="wrap"><nav aria-label="Main">
-<a class="logo" href="#top"><i></i><p>YoBea</p></a>
-<a class="l" href="#programs">Programs</a><a class="l" href="#how">How it works</a><a class="l" href="#voices">Families</a><a class="l" href="#where">Locations</a><a class="l" href="https://yobea.org/donate/">Donate</a>
-<a class="btn" href="https://yobea.org/register/">Register</a>
+<a class="logo" href="index.html"><img src="yobea.png" alt="" width="38" height="38"><p>YoBea</p></a>
+<a class="l" href="index.html#programs">Programs</a><a class="l" href="about.html">About</a><a class="l" href="team.html">Team</a><a class="l" href="blog.html">Blog</a><a class="l" href="donate.html">Donate</a><a class="l" href="contact.html">Contact</a>
+<button class="theme" type="button" aria-label="Switch to dark mode" aria-pressed="false"></button>
+<a class="btn" href="register.html">Register</a>
+<button class="menu" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
 </nav></div></header>
 
 <main id="top">
 <div class="wrap hero">
   <div>
-    <h1>Every kid is an inner scientist.</h1>
+    <h1 id="hero-title"><span class="sr">Every kid is an inner scientist, engineer, programmer, inventor and innovator.</span><span aria-hidden="true">Every kid is an inner <span class="tw">scientist</span><i class="caret"></i>.</span></h1>
     <p>YoBea is a nonprofit that teaches coding and STEAM to students in grades 3 and up, wherever they live and whatever resources they have.</p>
-    <div class="cta"><a class="btn" href="https://yobea.org/register/">Register now</a><a class="btn alt" href="#programs">Find your program</a></div>
+    <div class="cta"><a class="btn" href="register.html">Register now</a><a class="btn alt" href="#programs">Find your program</a></div>
   </div>
   <div class="stack" aria-label="A Scratch-style block stack that reads: when a child joins YoBea, learn, build, compete, share">
     <div class="blk hat">when <span class="slot">a child joins YoBea</span> clicked</div>
     <div class="blk b1">learn live with a patient instructor</div>
     <div class="blk b2">build <span class="slot">a game</span> or <span class="slot">an app</span></div>
-    <div class="blk b3">compete in a 50-minute Scratchathon</div>
+    <div class="blk b3">compete in <span class="slot">a Scratchathon</span> or <span class="slot">competition</span></div>
     <div class="blk b4">become a chapter leader</div>
-    <small>Our programs are built the way kids learn to code: one block at a time.</small>
+    <small>Our programs are built the way kids learn to code: one block at a time. Try rearranging them.</small>
   </div>
 </div>
 
@@ -47,12 +52,12 @@
     <p id="fmsg" aria-live="polite">Choose a grade to see your best fit.</p>
   </div>
   <div class="progs" id="progs">
-    <article class="prog c-blue" data-min="3" data-max="8" data-start="1"><div class="top"><span>Grades 3–8</span><h3>Scratchers</h3></div><div class="body"><p>Live sessions on logic building and Scratch basics, with concepts matched to grade level, from animation and games to fractions and percentages. Ends with a 50-minute Scratchathon.</p><div class="act"><a class="btn" href="https://yobea.org/register/">Register</a><a class="go" href="https://yobea.org/2021/05/16/introducing-scratchers/">Learn more</a></div></div></article>
-    <article class="prog c-green" data-min="4" data-max="12"><div class="top"><span>Grades 4+</span><h3>App Inventors</h3></div><div class="body"><p>Beginner and advanced tracks using MIT App Inventor. Students build mobile games and apps that make everyday life easier.</p><div class="act"><a class="btn" href="https://yobea.org/register/">Register</a><a class="go" href="https://yobea.org/2021/05/16/introducing-app-inventors/">Learn more</a></div></div></article>
-    <article class="prog c-coral" data-min="4" data-max="12"><div class="top"><span>Grades 4+</span><h3>Introductory Python</h3></div><div class="body"><p>For students new to text-based code. Covers variables, loops, conditions, functions and error handling through projects like Mad Libs, calculators and quiz games. A Scratch class first is recommended.</p><div class="act"><a class="btn" href="https://yobea.org/register/">Register</a><a class="go" href="https://yobea.org/2021/05/16/introducing-app-inventors/">Learn more</a></div></div></article>
-    <article class="prog c-purple" data-min="5" data-max="12"><div class="top"><span>Grades 5+</span><h3>Masterminds</h3></div><div class="body"><p>Program real circuit boards (BBC micro:bit), breadboard, and design 3D prints in CAD. Finish by building a product that combines both. No prior experience required.</p><div class="act"><a class="go" href="https://yobea.org/2021/05/16/introducing-yobea-masterminds/">Learn more</a></div></div></article>
-    <article class="prog c-yellow" data-min="3" data-max="12"><div class="top"><span>All ages and levels</span><h3>Scratchathons</h3></div><div class="body"><p>Hackathon-style competitions, held every trimester. Register solo or let YoBea build your team, then code a Scratch project around a science theme in 50 minutes.</p><div class="act"><a class="btn" href="https://yobea.org/register/">Register</a><a class="go" href="https://yobea.org/2022/01/01/yobea-scratchathons/">Learn more</a></div></div></article>
-    <article class="prog c-ink" data-min="6" data-max="12"><div class="top"><span>For returning students</span><h3>Chapter Leaders</h3></div><div class="body"><p>Get mentored by our program heads, help develop curriculum or teach in class, and learn what it takes to start a YoBea chapter at your own school.</p><div class="act"><a class="btn" href="https://forms.gle/GX5NZ1foEHMbJNnX6">Apply</a><a class="go" href="https://yobea.org/about/">Learn more</a></div></div></article>
+    <article class="prog c-blue" data-min="3" data-max="8" data-start="1"><div class="top"><span>Grades 3–8</span><h3>Scratchers</h3></div><div class="body"><p>Live sessions on logic building and Scratch basics, with concepts matched to grade level, from animation and games to fractions and percentages. Ends with a 50-minute Scratchathon.</p><div class="act"><a class="btn" href="register.html">Register</a><a class="go" href="scratchers.html">Learn more</a></div></div></article>
+    <article class="prog c-green" data-min="4" data-max="12"><div class="top"><span>Grades 4+</span><h3>App Inventors</h3></div><div class="body"><p>Beginner and advanced tracks using MIT App Inventor. Students build mobile games and apps that make everyday life easier.</p><div class="act"><a class="btn" href="register.html">Register</a><a class="go" href="app-inventors.html">Learn more</a></div></div></article>
+    <article class="prog c-coral" data-min="4" data-max="12"><div class="top"><span>Grades 4+</span><h3>Introductory Python</h3></div><div class="body"><p>For students new to text-based code. Covers variables, loops, conditions, functions and error handling through projects like Mad Libs, calculators and quiz games. A Scratch class first is recommended.</p><div class="act"><a class="btn" href="register.html">Register</a><a class="go" href="python.html">Learn more</a></div></div></article>
+    <article class="prog c-purple" data-min="5" data-max="12"><div class="top"><span>Grades 5+</span><h3>Masterminds</h3></div><div class="body"><p>Program real circuit boards (BBC micro:bit), breadboard, and design 3D prints in CAD. Finish by building a product that combines both. No prior experience required.</p><div class="act"><a class="btn" href="register.html">Register</a><a class="go" href="masterminds.html">Learn more</a></div></div></article>
+    <article class="prog c-yellow" data-min="3" data-max="12"><div class="top"><span>All ages and levels</span><h3>Scratchathons</h3></div><div class="body"><p>Hackathon-style competitions, held every trimester. Register solo or let YoBea build your team, then code a Scratch project around a science theme in 50 minutes.</p><div class="act"><a class="btn" href="register.html">Register</a><a class="go" href="scratchathons.html">Learn more</a></div></div></article>
+    <article class="prog c-ink" data-min="6" data-max="12"><div class="top"><span>For returning students</span><h3>Chapter Leaders</h3></div><div class="body"><p>Get mentored by our program heads, help develop curriculum or teach in class, and learn what it takes to start a YoBea chapter at your own school.</p><div class="act"><a class="btn" href="https://forms.gle/GX5NZ1foEHMbJNnX6">Apply</a><a class="go" href="about.html#chapters">Learn more</a></div></div></article>
   </div>
 </div></section>
 
@@ -72,33 +77,35 @@
     <blockquote><p>YoBea helped me code, and now I’m so good at it in only 8 sessions. The teachers are really nice and explain really well.</p><cite>Elesh S., student, USA</cite></blockquote>
     <blockquote><p>My child enjoyed every project and found a great way to put creativity to use. I appreciate YoBea’s commitment to a safe environment and to keeping parents updated.</p><cite>Shalaka B., parent, USA</cite></blockquote>
   </div>
-  <p style="margin-top:1.4rem"><a href="https://yobea.org/2020/08/19/testimonials/" style="font-weight:600">Read more reviews</a></p>
+  <p style="margin-top:1.4rem"><a href="testimonials.html" style="font-weight:600">Read more reviews</a></p>
 </div></section>
 
 <section id="where" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>Where we teach</h2><p>Chapters run in classrooms and online in 16 places. Tap a place to see it on the map.</p></div>
-  <div class="places" id="places"></div>
+  <div class="head"><h2>Where we teach</h2><p>Chapters run in classrooms and online in 16 places. Hover or tap a dot to see where.</p></div>
+  <div id="map-root" class="mapwrap"></div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
   <div class="head"><h2>From the blog</h2></div>
   <div class="news">
-    <a href="https://yobea.org/2026/02/13/yobea-x-folsom-middle-school/"><time>February 13, 2026</time><h3>Yobea x Folsom Middle School</h3><span>Read the post</span></a>
-    <a href="https://yobea.org/2024/10/20/yobea-sprite-movement-tutorial/"><time>October 20, 2024</time><h3>Yobea Sprite Movement Tutorial</h3><span>Read the post</span></a>
-    <a href="https://yobea.org/2024/09/15/introducing-yobea-edutok/"><time>September 15, 2024</time><h3>Introducing Yobea EduTok</h3><span>Read the post</span></a>
+    <a href="blog.html#yobea-x-folsom-middle-school"><time>February 13, 2026</time><h3>Yobea x Folsom Middle School</h3><span>Read the post</span></a>
+    <a href="blog.html#yobea-sprite-movement-tutorial"><time>October 20, 2024</time><h3>Yobea Sprite Movement Tutorial</h3><span>Read the post</span></a>
+    <a href="blog.html#introducing-yobea-edutok"><time>September 15, 2024</time><h3>Introducing Yobea EduTok</h3><span>Read the post</span></a>
   </div>
 </div></section>
 
 <div class="wrap"><div class="final">
   <h2>Help us reach every single child.</h2>
   <p>Enroll a student, apply to lead a chapter, or support free access with a donation.</p>
-  <div class="cta" style="justify-content:center"><a class="btn" href="https://yobea.org/register/">Register a student</a><a class="btn alt" href="https://yobea.org/donate/">Donate</a></div>
+  <div class="cta" style="justify-content:center"><a class="btn" href="register.html">Register a student</a><a class="btn alt" href="donate.html">Donate</a></div>
 </div></div>
 </main>
 
 <footer><div class="wrap fg">
-  <div><b style="color:var(--ink)">YoBea: Youth Beacon</b><br>A nonprofit inspiring STEAM in youth.<br><a href="mailto:yobea.youthbeacon@gmail.com" style="margin:0">yobea.youthbeacon@gmail.com</a></div>
-  <div><a href="https://yobea.org/about/">About</a><a href="https://yobea.org/in-collaboration-with/">Collaborators</a><a href="https://yobea.org/blog-2/">Blog</a><a href="https://yobea.org/contact/">Contact</a><br><br><a href="https://www.facebook.com/YobeaSTEAM">Facebook</a><a href="https://instagram.com/yobeasteam">Instagram</a></div>
+  <div class="fcol"><b style="color:var(--ink)">YoBea: Youth Beacon</b><br>A 501(c)(3) nonprofit inspiring STEAM in youth.<br><a href="mailto:yobea.youthbeacon@gmail.com" style="margin:0">yobea.youthbeacon@gmail.com</a></div>
+  <div class="fcol"><h4>Explore</h4><a href="about.html">About</a><a href="team.html">Team</a><a href="collaborators.html">Collaborators</a><a href="blog.html">Blog</a><a href="testimonials.html">Testimonials</a></div>
+  <div class="fcol"><h4>Programs</h4><a href="scratchers.html">Scratchers</a><a href="app-inventors.html">App Inventors</a><a href="python.html">Introductory Python</a><a href="masterminds.html">Masterminds</a><a href="scratchathons.html">Scratchathons</a></div>
+  <div class="fcol"><h4>Get involved</h4><a href="register.html">Register</a><a href="donate.html">Donate</a><a href="contact.html">Contact</a><a href="https://www.facebook.com/YobeaSTEAM">Facebook</a><a href="https://instagram.com/yobeasteam">Instagram</a></div>
 </div></footer>
 
 <script>
@@ -115,10 +122,10 @@
     cards.forEach(function(c){var ok=g>=+c.dataset.min&&g<=+c.dataset.max;c.classList.toggle('match',ok);c.classList.toggle('fade',!ok);if(ok)n++});
     msg.textContent=(g<=4?'New to coding? Start with Scratchers. ':'')+n+' programs fit grade '+g+'.';
   });
-  var P=[['Oakville, Ontario',43.4675,-79.6893],['Gurgaon, Haryana',28.4777,77.0678],['Vidisha, Madhya Pradesh',23.5249,77.8087],['Jaipur',26.9179,75.8013],['Bengaluru',12.9774,77.5742],['Fremont',37.5523,-121.983],['Milpitas',37.4324,-121.8995],['Sacramento',38.5816,-121.4937],['San Jose',37.3372,-121.8871],['Shreveport',32.5133,-93.751],['Austin',30.2643,-97.7475],['China',35.86,104.1658],['Africa',12.2031,19.011],['Florida',28.9445,-82.0336],['England',52.3815,-0.6762],['Virginia, US',37.5408,-77.4339]];
-  var h='';P.forEach(function(p){h+='<a href="https://www.google.com/maps/search/?api=1&query='+p[1]+','+p[2]+'"><b></b>'+p[0]+'</a>'});
-  document.getElementById('places').innerHTML=h;
 })();
 </script>
+<script src="world-map.js"></script>
+<script src="map.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

@@ -468,7 +468,11 @@ section {
 
 .c-purple .top {
   background: var(--purple);
-  color: #fff;
+  color: var(--on-color);
+}
+
+.c-purple .top span {
+  opacity: 1;
 }
 
 .c-ink .top {
@@ -702,3 +706,351 @@ footer a {
     scroll-behavior: auto !important;
   }
 }
+/* ==========================================================
+   Logo image + mobile menu
+   ========================================================== */
+.logo img { width: 38px; height: 38px; display: block; }
+.logo p { margin: 0; }
+
+.menu {
+  display: none;
+  background: none;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 0.3rem 0.65rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  nav { flex-wrap: wrap; }
+  .menu { display: block; order: 2; }
+  nav .btn { order: 1; padding: 0.5rem 1rem; }
+  nav.open a.l { display: block; order: 3; flex-basis: 100%; padding: 0.45rem 0; }
+}
+
+/* ==========================================================
+   Inner pages
+   ========================================================== */
+.phero { padding-top: 3.5rem; padding-bottom: 1.5rem; }
+.phero h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); font-weight: 800; letter-spacing: -0.02em; }
+.phero .lead { font-size: 1.2rem; color: var(--muted); max-width: 46ch; margin: 1rem 0 0; }
+.crumbs { font-size: 0.92rem; color: var(--muted); margin-bottom: 1rem; }
+.crumbs a { text-underline-offset: 3px; }
+
+.prose { max-width: 760px; padding-bottom: 3rem; }
+.prose h2 { font-size: 1.7rem; margin: 2.4rem 0 0.7rem; }
+.prose h3 { font-size: 1.3rem; margin: 1.8rem 0 0.5rem; }
+.prose p, .prose li { color: var(--ink); }
+.prose ul { padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+.prose a { text-underline-offset: 3px; text-decoration-thickness: 2px; }
+
+.sec { padding: 2.5rem 0; }
+.sec h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); margin-bottom: 1.2rem; }
+.sec > .wrap > p.sub { color: var(--muted); max-width: 60ch; margin: -0.4rem 0 1.4rem; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+.card { background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 1.3rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.card h3 { font-size: 1.2rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+.card .role { font-weight: 600; font-size: 0.88rem; color: var(--ink); }
+.card a { font-weight: 600; text-underline-offset: 3px; }
+.card.c-top-blue { border-top: 8px solid var(--blue); }
+.card.c-top-green { border-top: 8px solid var(--green); }
+.card.c-top-coral { border-top: 8px solid var(--coral); }
+.card.c-top-purple { border-top: 8px solid var(--purple); }
+.card.c-top-yellow { border-top: 8px solid var(--yellow); }
+
+.video { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 2px solid var(--line); background: var(--ink); margin: 1.2rem 0; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vlink { font-weight: 600; font-size: 0.92rem; }
+
+.tag { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 0.15rem 0.7rem; border-radius: 999px; background: var(--yellow); color: var(--on-color); }
+.meta { color: var(--muted); font-size: 0.92rem; }
+
+.plist { display: grid; gap: 1.2rem; }
+.plist a.post { display: block; text-decoration: none; background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 1.4rem; transition: border-color 0.15s, transform 0.15s; }
+.plist a.post:hover { border-color: var(--ink); transform: translateY(-2px); }
+.plist h2 { font-size: 1.5rem; margin: 0.5rem 0; }
+.plist p { margin: 0; color: var(--muted); }
+
+.pnav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 2px solid var(--line); padding-top: 1.4rem; margin-top: 2.4rem; }
+.pnav a { font-weight: 600; text-underline-offset: 3px; max-width: 48%; }
+
+.callout { background: var(--yellow); color: var(--on-color); border-radius: 22px; padding: 2rem; margin: 2rem 0 4rem; }
+.callout h2 { font-size: 1.7rem; margin-bottom: 0.5rem; }
+.callout p { margin: 0 0 1.2rem; }
+.callout .btn { background: var(--on-color); color: #fff; }
+.callout .btn.alt { background: transparent; color: var(--on-color); border-color: var(--on-color); box-shadow: 0 4px 0 var(--on-color); }
+
+.quote-big { font: 700 clamp(1.5rem, 3.5vw, 2.3rem) 'Courier New', Courier, monospace; line-height: 1.25; margin: 1.5rem 0 0.5rem; }
+
+form.cf { display: grid; gap: 1rem; max-width: 560px; }
+form.cf label { font-weight: 600; display: grid; gap: 0.35rem; }
+form.cf input, form.cf textarea { font: inherit; padding: 0.7rem 0.9rem; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
+form.cf textarea { min-height: 150px; resize: vertical; }
+
+.fg h4 { margin: 0 0 0.6rem; color: var(--ink); font-size: 0.95rem; }
+.fg a { display: block; margin: 0 0 0.4rem; }
+.fcol { min-width: 140px; }
+
+/* ==========================================================
+   Light / dark toggle
+   ========================================================== */
+.theme {
+  background: none;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 0.3rem 0.6rem;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+  min-width: 2.6rem;
+}
+
+.theme:hover { border-color: var(--ink); }
+
+@media (max-width: 760px) {
+  nav .theme { order: 1; }
+}
+
+/* ==========================================================
+   Typing headline
+   ========================================================== */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.tw { color: var(--purple); }
+
+.caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 0.85em;
+  margin-left: 0.04em;
+  background: var(--purple);
+  vertical-align: -0.08em;
+  animation: blink 1s step-end infinite;
+}
+
+.caret.typing { animation: none; }
+
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .caret { display: none; }
+}
+
+/* ==========================================================
+   Locations map
+   ========================================================== */
+.mapwrap {
+  position: relative;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  padding: 0.9rem;
+  overflow: hidden;
+}
+
+.mapbar {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.7rem;
+}
+
+.mapbar button {
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.92rem;
+  background: var(--bg);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+}
+
+.mapbar button[aria-pressed="true"] {
+  background: var(--yellow);
+  color: var(--on-color);
+  border-color: var(--on-color);
+}
+
+.mapwrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.mapwrap .land {
+  fill: var(--line);
+}
+
+@supports (fill: color-mix(in srgb, red, blue)) {
+  .mapwrap .land { fill: color-mix(in srgb, var(--ink) 20%, var(--surface)); }
+}
+
+.mapwrap .dot {
+  fill: var(--purple);
+  stroke: var(--surface);
+  cursor: pointer;
+  outline: none;
+}
+
+.mapwrap .dot:hover,
+.mapwrap .dot:focus-visible {
+  fill: var(--coral);
+  stroke: var(--ink);
+}
+
+.mapwrap .ring {
+  fill: var(--purple);
+  opacity: 0;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring 2.6s ease-out infinite;
+}
+
+@keyframes ring {
+  0%   { transform: scale(1);   opacity: 0.5; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+.maptip {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, calc(-100% - 12px));
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0.4rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.maptip.show { opacity: 1; }
+.maptip span { display: block; font-size: 0.8rem; opacity: 0.8; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mapwrap .ring { display: none; }
+}
+
+/* ==========================================================
+   Team page
+   ========================================================== */
+.people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.4rem;
+}
+
+.person {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ph {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ph img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ini {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 800 3rem 'Courier New', Courier, monospace;
+  color: var(--on-color);
+}
+
+.ph-blue   { background: var(--blue); }
+.ph-green  { background: var(--green); }
+.ph-coral  { background: var(--coral); }
+.ph-purple { background: var(--purple); }
+.ph-yellow { background: var(--yellow); }
+
+.pb { padding: 0 0.4rem 0.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.pb h3 { font-size: 1.3rem; }
+.pb p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.prole {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--on-color);
+}
+
+/* a lone card (the founder) sits side by side instead of stretching tall */
+.people:has(> .person:only-child) .person {
+  flex-direction: row;
+  align-items: center;
+  max-width: 780px;
+}
+
+.people:has(> .person:only-child) .ph {
+  flex: 0 0 240px;
+}
+
+@media (max-width: 640px) {
+  .people:has(> .person:only-child) .person { flex-direction: column; align-items: stretch; }
+  .people:has(> .person:only-child) .ph { flex: none; }
+}
+
+.people:has(> .person:only-child) { grid-template-columns: 1fr; }
+.people:has(> .person:only-child) .pb { flex: 1; }
+
+/* ==========================================================
+   Draggable, re-orderable code blocks (home page)
+   Drag a block to a new spot: the others slide aside to make room
+   and it clicks into place. The first block stays put.
+   ========================================================== */
+.stack { transition: filter 0.25s ease; }
+.stack.dragging { filter: drop-shadow(0 14px 0 rgba(20, 33, 61, 0.22)); }
+
+.blk {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
+  will-change: transform;
+}
+.blk.hat { cursor: default; touch-action: auto; }
+/* while dragging, the other blocks slide aside quickly and without bounce */
+.stack.dragging .blk { cursor: grabbing; transition: transform 0.2s ease; }
+.stack.dragging .blk.hat { cursor: default; }
